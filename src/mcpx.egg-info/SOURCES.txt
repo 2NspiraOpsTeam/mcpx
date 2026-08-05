@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+src/mcpx/__init__.py
+src/mcpx/client.py
+src/mcpx/models.py
+src/mcpx.egg-info/PKG-INFO
+src/mcpx.egg-info/SOURCES.txt
+src/mcpx.egg-info/dependency_links.txt
+src/mcpx.egg-info/entry_points.txt
+src/mcpx.egg-info/requires.txt
+src/mcpx.egg-info/top_level.txt
+src/mcpx/connectors/__init__.py
+src/mcpx/connectors/base.py
+src/mcpx/connectors/google.py
+src/mcpx/connectors/notion.py
+tests/test_client.py
+tests/test_models.py

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import uuid
-from typing import Any
+from typing import Any, Optional
 
 import httpx
 
@@ -28,7 +28,7 @@ class MCPClient:
             timeout=30.0,
         )
 
-    def route(self, connector: str, tool: str, params: dict[str, Any] | None = None) -> CallResponse:
+    def route(self, connector: str, tool: str, params: Optional[dict[str, Any]] = None) -> CallResponse:
         """Route a call through the MCPx bridge to a specific connector/tool."""
         req = CallRequest(connector=connector, tool=tool, params=params or {})
 

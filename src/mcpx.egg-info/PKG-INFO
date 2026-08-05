@@ -1,0 +1,49 @@
+Metadata-Version: 2.4
+Name: mcpx
+Version: 0.1.0
+Summary: Model Context Protocol Integration Service — Python SDK
+License: MIT
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: httpx>=0.27
+Requires-Dist: pydantic>=2.0
+Provides-Extra: notion
+Requires-Dist: notion-client>=2.3; extra == "notion"
+Provides-Extra: google
+Requires-Dist: google-auth>=2.29; extra == "google"
+Requires-Dist: google-api-python-client>=2.124; extra == "google"
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+Requires-Dist: ruff>=0.4; extra == "dev"
+
+# MCPx — Model Context Protocol Integration Service
+
+Python SDK for the MCPx managed bridge service. Provides a unified interface to route LLM calls through MCP-compatible connectors with usage metering, authentication, and context stitching.
+
+## Quick Start
+
+```bash
+pip install mcpx[notion,google]
+```
+
+```python
+from mcpx import MCPClient
+
+client = MCPClient(api_key="your-key")
+
+# Route a call through the Notion connector
+result = client.route(
+    connector="notion",
+    tool="search_pages",
+    params={"query": "quarterly report"},
+)
+```
+
+## Connectors
+
+- `notion` — Notion API integration (pages, databases, search)
+- `google` — Google Workspace integration (Drive, Docs, Sheets, Calendar)
+
+## License
+
+MIT
